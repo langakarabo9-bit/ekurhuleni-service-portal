@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Welcome to the Ekurhuleni Service Portal</h2>
+
+<div class="row">
+
+    <div class="col-md-6">
+        <div class="card p-3 mb-3">
+            <h4>About the Municipality</h4>
+            <p>
+                Ekurhuleni Metropolitan Municipality is a major urban area in Gauteng,
+                playing a key role in economic and industrial development.
+            </p>
+            <p>
+                It provides services such as water, electricity, sanitation, and infrastructure development.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 mb-3">
+            <h4>Areas Covered</h4>
+            <ul>
+                <li>Alberton</li>
+                <li>Benoni</li>
+                <li>Boksburg</li>
+                <li>Brakpan</li>
+                <li>Germiston</li>
+                <li>Kempton Park</li>
+                <li>Springs</li>
+                <li>Tembisa</li>
+                <li>Vosloorus</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+        <div class="card p-3 mb-3">
+            <h4>Leadership</h4>
+            <p><strong>Mayor:</strong> Nkosindiphile Xhakaza</p>
+            <p><strong>Manager:</strong> Dr. Imogen Mashazi</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 mb-3">
+            <h4>Services</h4>
+            <a href="/report/" class="btn btn-primary mb-2 w-100">Report Issue</a>
+            <a href="/track/" class="btn btn-primary w-100">Track Issues</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

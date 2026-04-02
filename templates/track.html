@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">My Reported Issues</h2>
+
+<table class="table table-bordered shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Issue Type</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for issue in issues %}
+        <tr>
+            <td>{{ issue.issue_type }}</td>
+            <td>{{ issue.description }}</td>
+            <td>
+                <a href="https://www.google.com/maps?q={{ issue.location }}" target="_blank">
+                    View Map
+                </a>
+            </td>
+            <td>
+    {% if issue.status == "Pending" %}
+        <span class="badge bg-warning text-dark">Pending</span>
+
+    {% elif issue.status == "In Progress" %}
+        <span class="badge bg-primary">In Progress</span>
+
+    {% elif issue.status == "Resolved" %}
+        <span class="badge bg-success">Resolved</span>
+
+    {% else %}
+        <span class="badge bg-secondary">{{ issue.status }}</span>
+    {% endif %}
+</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No issues yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/home/" class="btn btn-primary">Back</a>
+
+{% endblock %}

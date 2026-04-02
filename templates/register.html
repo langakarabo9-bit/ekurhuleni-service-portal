@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Ekurhuleni</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        .left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .left img {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+
+        .left h1 {
+            margin: 10px 0;
+        }
+
+        .right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-radius: 12px;
+            width: 320px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        .card input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #2c5364;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.link a {
+    color: #2c5364;
+    text-decoration: none;
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="left">
+        <img src="{% static 'images/ekurhuleni_logo.png' %}">
+        <h1>City of Ekurhuleni</h1>
+        <p>Metropolitan Municipality Service Portal</p>
+    </div>
+
+    <div class="right">
+        <div class="card">
+            <h2>Create Account</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <button class="btn">Register</button>
+            </form>
+
+            <div class="link">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
